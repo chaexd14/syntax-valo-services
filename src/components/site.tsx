@@ -21,7 +21,7 @@ import {
   UserRound,
   X,
 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { toast, Toaster } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -143,7 +143,7 @@ function RankFields({
       <span className="field-label">{label}</span>
       <div className="rank-select-row">
         <RankMark rank={value} compact />
-        <label>
+        <label className="select-wrap">
           <span className="sr-only">{label} tier</span>
           <select
             value={value.tier}
@@ -152,7 +152,7 @@ function RankFields({
             {RANK_TIERS.map((tier) => <option key={tier}>{tier}</option>)}
           </select>
         </label>
-        <label>
+        <label className="select-wrap">
           <span className="sr-only">{label} division</span>
           <select
             value={value.division}
@@ -252,22 +252,25 @@ function PricingCalculator({ selectedService, setSelectedService }: CalculatorPr
   return (
     <div className="calculator-shell">
       <div className="calculator-config">
-        <div className="service-tabs" role="tablist" aria-label="Choose a service">
-          {services.map((service) => {
-            const Icon = serviceIcons[service.id];
-            return (
-              <button
-                key={service.id}
-                type="button"
-                role="tab"
-                aria-selected={selectedService === service.id}
-                className={selectedService === service.id ? "service-tab is-active" : "service-tab"}
-                onClick={() => setSelectedService(service.id)}
-              >
-                <Icon size={17} /> {service.shortName}
-              </button>
-            );
-          })}
+        <div className="calculator-header">
+          <div className="service-tabs" role="tablist" aria-label="Choose a service">
+            {services.map((service) => {
+              const Icon = serviceIcons[service.id];
+              return (
+                <button
+                  key={service.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedService === service.id}
+                  className={selectedService === service.id ? "service-tab is-active" : "service-tab"}
+                  onClick={() => setSelectedService(service.id)}
+                >
+                  <Icon size={17} aria-hidden="true" /> {service.shortName}
+                </button>
+              );
+            })}
+          </div>
+          <span className="estimate-badge">Instant estimate</span>
         </div>
 
         <AnimatePresence mode="wait">
@@ -282,9 +285,21 @@ function PricingCalculator({ selectedService, setSelectedService }: CalculatorPr
             {isRankService ? (
               <>
                 <div className="rank-route" aria-label={`${currentRank.tier} ${currentRank.division} to ${targetRank.tier} ${targetRank.division}`}>
-                  <div><RankMark rank={currentRank} /><strong>{currentRank.tier} {currentRank.division}</strong><span>Start</span></div>
-                  <span className="route-line"><i /></span>
-                  <div><RankMark rank={targetRank} /><strong>{targetRank.tier} {targetRank.division}</strong><span>Target</span></div>
+                  <div className="rank-endpoint">
+                    <RankMark rank={currentRank} />
+                    <div className="rank-endpoint-text">
+                      <strong>{currentRank.tier} {currentRank.division}</strong>
+                      <span>Start</span>
+                    </div>
+                  </div>
+                  <span className="route-line" aria-hidden="true"><i /></span>
+                  <div className="rank-endpoint rank-endpoint-target">
+                    <RankMark rank={targetRank} />
+                    <div className="rank-endpoint-text">
+                      <strong>{targetRank.tier} {targetRank.division}</strong>
+                      <span>Target</span>
+                    </div>
+                  </div>
                 </div>
                 <div className="field-grid two-col">
                   <RankFields label="Current rank" value={currentRank} onChange={setCurrentRank} />
@@ -292,18 +307,25 @@ function PricingCalculator({ selectedService, setSelectedService }: CalculatorPr
                 </div>
                 <label className="range-field">
                   <span className="field-label"><span>Current RR</span><b>{currentRr} / 99</b></span>
-                  <input type="range" min="0" max="99" value={currentRr} onChange={(event) => setCurrentRr(Number(event.target.value))} />
+                  <input
+                    type="range"
+                    min="0"
+                    max="99"
+                    value={currentRr}
+                    style={{ "--range": `${(currentRr / 99) * 100}%` } as CSSProperties}
+                    onChange={(event) => setCurrentRr(Number(event.target.value))}
+                  />
                 </label>
               </>
             ) : (
               <div className="field-grid two-col">
-                <label>
+                <label className="select-wrap">
                   <span className="field-label">Session duration</span>
                   <select value={duration} onChange={(event) => setDuration(Number(event.target.value))}>
                     {[1, 2, 3].map((hours) => <option key={hours} value={hours}>{hours} hour{hours === 1 ? "" : "s"}</option>)}
                   </select>
                 </label>
-                <label>
+                <label className="select-wrap">
                   <span className="field-label">Focus area</span>
                   <select value={focus} onChange={(event) => setFocus(event.target.value)}>
                     {focusAreas.map((area) => <option key={area}>{area}</option>)}
@@ -348,9 +370,22 @@ function PricingCalculator({ selectedService, setSelectedService }: CalculatorPr
 
           {isRankService ? (
             <div className="quote-ranks">
-              <div><RankMark rank={currentRank} compact /><span>Current</span><strong>{currentRank.tier} {currentRank.division}</strong><small>{currentRr} RR</small></div>
-              <ArrowRight aria-hidden="true" />
-              <div><RankMark rank={targetRank} compact /><span>Target</span><strong>{targetRank.tier} {targetRank.division}</strong></div>
+              <div className="quote-rank-item">
+                <RankMark rank={currentRank} compact />
+                <div className="quote-rank-text">
+                  <span>Current</span>
+                  <strong>{currentRank.tier} {currentRank.division}</strong>
+                  <small>{currentRr} RR</small>
+                </div>
+              </div>
+              <ArrowRight aria-hidden="true" className="quote-ranks-arrow" />
+              <div className="quote-rank-item quote-rank-target">
+                <RankMark rank={targetRank} compact />
+                <div className="quote-rank-text">
+                  <span>Target</span>
+                  <strong>{targetRank.tier} {targetRank.division}</strong>
+                </div>
+              </div>
             </div>
           ) : (
             <div className="quote-session">
@@ -394,11 +429,29 @@ function Services({ onSelect }: { onSelect: (service: ServiceId) => void }) {
           const Icon = serviceIcons[service.id];
           return (
             <article key={service.id} className={`service-item service-item-${index + 1}`}>
-              <div className="service-index"><Icon /><span>{String(index + 1).padStart(2, "0")}</span></div>
-              <div><h3>{service.name}</h3><p>{service.description}</p></div>
-              <div className="service-price"><span>From</span><strong>{formatCurrency(service.startingPrice)}</strong></div>
-              <Button variant="secondary" onClick={() => onSelect(service.id)}>Configure<ArrowDownRight size={16} /></Button>
-              <p className="service-note"><AlertTriangle size={14} />{service.note}</p>
+              <div className="service-head">
+                <div className="service-index">
+                  <Icon aria-hidden="true" />
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <div className="service-price">
+                  <span>From</span>
+                  <strong>{formatCurrency(service.startingPrice)}</strong>
+                </div>
+              </div>
+              <div className="service-body">
+                <h3>{service.name}</h3>
+                <p>{service.description}</p>
+              </div>
+              <div className="service-footer">
+                <Button variant="secondary" onClick={() => onSelect(service.id)}>
+                  Configure<ArrowDownRight size={16} aria-hidden="true" />
+                </Button>
+                <p className="service-note">
+                  <AlertTriangle size={14} aria-hidden="true" />
+                  <span>{service.note}</span>
+                </p>
+              </div>
             </article>
           );
         })}
@@ -476,7 +529,7 @@ export function Site() {
   }
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Navbar />
       <main id="top">
         <section id="pricing" className="hero">
@@ -487,7 +540,7 @@ export function Site() {
               <h1>YOUR NEXT RANK<br />STARTS <em>HERE.</em></h1>
               <div className="hero-intro">
                 <p>Build an instant estimate for a direct Valorant service, save the quotation, then confirm availability with the player doing the work.</p>
-                <a href="#about">Why direct matters<ArrowDownRight size={18} /></a>
+                <a href="#about" className="hero-link"><span>Why direct matters</span><ArrowDownRight size={18} aria-hidden="true" /></a>
               </div>
             </motion.div>
             <PricingCalculator selectedService={selectedService} setSelectedService={setSelectedService} />
@@ -551,6 +604,6 @@ export function Site() {
         <div className="page-width footer-bottom"><span>© {new Date().getFullYear()} Syntax</span><span>Static, private-by-design quotation flow</span></div>
       </footer>
       <Toaster theme="dark" position="bottom-center" richColors />
-    </>
+    </MotionConfig>
   );
 }
