@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Synntax Valorant Services
 
-## Getting Started
+A static, mobile-first Next.js storefront and quotation builder for Synntax's direct Valorant services. Visitors configure an estimate, export or copy a self-contained quotation, then confirm availability and terms through a configured social channel.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verify and export
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
 
-## Learn More
+`npm run build` creates the deployable static site in `out/`. No Node.js server, database, API route, authentication system, or payment gateway is required.
 
-To learn more about Next.js, take a look at the following resources:
+## Configure the site
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Business-specific information lives in `src/config/`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `profile.ts` — alias, verified credentials, agents, roles, and optional statistics.
+- `pricing.ts` — per-tier rates, optional per-division overrides, coaching rates, and RR behavior.
+- `services.ts` — service names, descriptions, disclosures, and displayed starting rates.
+- `socials.ts` — Discord, Messenger, Facebook, Instagram, and TikTok links. Empty links stay hidden.
+- `testimonials.ts` — genuine client feedback only. The site shows a neutral empty state until entries are supplied.
+- `faq.ts` — questions, policies, and service restrictions.
+- `site.ts` — metadata, brand name, currency, and disclaimers.
 
-## Deploy on Vercel
+Replace the placeholder deployment URL in `src/app/layout.tsx` before publishing so social preview URLs resolve to the production domain.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Pricing behavior
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Rank quotations are calculated in `src/lib/calculate-price.ts`, separate from the React UI. Each division crossed uses the configured price of the division being completed. Current RR reduces only the first division when proportional RR adjustment is enabled. Coaching uses the configured hourly rate. Invalid target ranks are rejected in the UI.
+
+All values are estimates. Final pricing, availability, restrictions, and payment arrangements are confirmed manually. The site does not collect Riot account credentials.
+
+## Deployment
+
+Upload the generated `out/` directory to Cloudflare Pages or any static host. Use `npm run build` as the build command and `out` as the output directory.
+
+This project is independently operated and is not affiliated with or endorsed by Riot Games.
