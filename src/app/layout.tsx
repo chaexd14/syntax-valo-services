@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Synntax Valorant services" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Syntax Valorant services" }],
   },
   twitter: {
     card: "summary_large_image",

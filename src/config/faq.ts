@@ -2,7 +2,7 @@ export const faqItems = [
   {
     question: "How do I request a service?",
     answer:
-      "Configure an estimate, save or copy the quotation, then contact Synntax through any configured social channel. Availability and terms are confirmed manually.",
+      "Configure an estimate, save or copy the quotation, then contact Syntax through any configured social channel. Availability and terms are confirmed manually.",
   },
   {
     question: "How is the estimate calculated?",
@@ -17,7 +17,7 @@ export const faqItems = [
   {
     question: "How do coaching sessions work?",
     answer:
-      "Choose a duration and focus area to create an estimate. The session format, schedule, and communication platform are agreed directly with Synntax.",
+      "Choose a duration and focus area to create an estimate. The session format, schedule, and communication platform are agreed directly with Syntax.",
   },
   {
     question: "What are the applicable game rules and restrictions?",

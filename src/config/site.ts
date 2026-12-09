@@ -1,9 +1,9 @@
 export const siteConfig = {
-  name: "Synntax",
-  shortName: "SYNNTAX",
-  title: "Synntax — Valorant Services & Coaching",
+  name: "Syntax",
+  shortName: "SYNTAX",
+  title: "Syntax — Valorant Services & Coaching",
   description:
-    "Configure an estimated quotation for direct Valorant rank boosting and personal coaching services from Synntax.",
+    "Configure an estimated quotation for direct Valorant rank boosting and personal coaching services from Syntax.",
   locale: "en-PH",
   currency: "PHP",
   disclaimer:

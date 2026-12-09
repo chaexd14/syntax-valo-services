@@ -1,6 +1,6 @@
-# Synntax Valorant Services
+# Syntax Valorant Services
 
-A static, mobile-first Next.js storefront and quotation builder for Synntax's direct Valorant services. Visitors configure an estimate, export or copy a self-contained quotation, then confirm availability and terms through a configured social channel.
+A static, mobile-first Next.js storefront and quotation builder for Syntax's direct Valorant services. Visitors configure an estimate, export or copy a self-contained quotation, then confirm availability and terms through a configured social channel.
 
 ## Run locally
 

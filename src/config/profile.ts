@@ -1,5 +1,5 @@
 export const profileConfig = {
-  alias: "Synntax",
+  alias: "Syntax",
   designation: "Independent Valorant service provider",
   introduction:
     "A direct, solo-operated service for players who want a clear plan, personal coordination, and one person accountable from first message to final session.",

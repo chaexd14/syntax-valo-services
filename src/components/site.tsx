@@ -62,11 +62,11 @@ const serviceIcons = {
 
 function Logo() {
   return (
-    <a className="logo" href="#top" aria-label="Synntax home">
+    <a className="logo" href="#top" aria-label="Syntax home">
       <span className="logo-mark" aria-hidden="true">
         <i />
       </span>
-      <span>SYNNTAX</span>
+      <span>SYNTAX</span>
     </a>
   );
 }
@@ -207,7 +207,7 @@ function PricingCalculator({ selectedService, setSelectedService }: CalculatorPr
     const details = isRankService
       ? `Current rank: ${currentRank.tier} ${currentRank.division} (${currentRr} RR)\nTarget rank: ${targetRank.tier} ${targetRank.division}`
       : `Duration: ${duration} hour${duration === 1 ? "" : "s"}\nFocus: ${focus}`;
-    return `SYNNTAX SERVICE QUOTATION\nService: ${activeService.name}\n${details}\nEstimated total: ${result.status === "ready" ? formatCurrency(result.total) : "Custom quotation"}\nGenerated: ${generatedAt}\n\n${siteConfig.disclaimer}`;
+    return `SYNTAX SERVICE QUOTATION\nService: ${activeService.name}\n${details}\nEstimated total: ${result.status === "ready" ? formatCurrency(result.total) : "Custom quotation"}\nGenerated: ${generatedAt}\n\n${siteConfig.disclaimer}`;
   }, [activeService.name, currentRank, currentRr, duration, focus, generatedAt, isRankService, result, targetRank]);
 
   async function copyQuotation() {
@@ -483,7 +483,7 @@ export function Site() {
           <div className="hero-orbit" aria-hidden="true"><span /><span /><span /></div>
           <div className="page-width hero-inner">
             <motion.div className="hero-copy" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
-              <p className="hero-side-note">Directly operated by Synntax<br />No marketplace handoff</p>
+              <p className="hero-side-note">Directly operated by Syntax<br />No marketplace handoff</p>
               <h1>YOUR NEXT RANK<br />STARTS <em>HERE.</em></h1>
               <div className="hero-intro">
                 <p>Build an instant estimate for a direct Valorant service, save the quotation, then confirm availability with the player doing the work.</p>
@@ -497,7 +497,7 @@ export function Site() {
         <section id="about" className="section page-width about-section">
           <div className="about-lead"><UserRound /><h2>ONE OPERATOR.<br />ONE LINE OF ACCOUNTABILITY.</h2></div>
           <div className="about-copy">
-            <p className="about-main">Synntax is positioned as a direct service, not a marketplace routing your request to an unknown player.</p>
+            <p className="about-main">Syntax is positioned as a direct service, not a marketplace routing your request to an unknown player.</p>
             <div className="principles">
               <div><ShieldCheck /><strong>Direct coordination</strong><p>Discuss scope, timing, and conditions with the same operator responsible for the service.</p></div>
               <div><Target /><strong>Built around your goal</strong><p>Start with the rank span or session focus that actually matters to you.</p></div>
@@ -515,7 +515,7 @@ export function Site() {
               <li><span>1</span><strong>Choose</strong><p>Pick the service that matches your goal.</p></li>
               <li><span>2</span><strong>Configure</strong><p>Set the rank route or session duration.</p></li>
               <li><span>3</span><strong>Save</strong><p>Export or copy the complete quotation.</p></li>
-              <li><span>4</span><strong>Confirm</strong><p>Send it to Synntax and arrange details manually.</p></li>
+              <li><span>4</span><strong>Confirm</strong><p>Send it to Syntax and arrange details manually.</p></li>
             </ol>
           </div>
         </section>
@@ -548,7 +548,7 @@ export function Site() {
           <div className="footer-links">{navItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div>
           <p className="footer-legal">{siteConfig.riotDisclaimer}<br /><br />Account sharing and rank manipulation may violate Riot Games rules and can result in account penalties. This site never requests Riot account credentials.</p>
         </div>
-        <div className="page-width footer-bottom"><span>© {new Date().getFullYear()} Synntax</span><span>Static, private-by-design quotation flow</span></div>
+        <div className="page-width footer-bottom"><span>© {new Date().getFullYear()} Syntax</span><span>Static, private-by-design quotation flow</span></div>
       </footer>
       <Toaster theme="dark" position="bottom-center" richColors />
     </>
